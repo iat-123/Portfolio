@@ -288,6 +288,32 @@ a.contact-item:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)
 .contact-item span{font-size:.95rem;word-break:break-word}
 .copyright{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem;color:#9fb0cb}
 
+/* ---------- Motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.motion .hero.play .hero-content>*,.motion .hero.play .hero-side>*{animation:rise .7s ease both}
+.motion .hero.play .hero-content>:nth-child(1){animation-delay:.05s}
+.motion .hero.play .hero-content>:nth-child(2){animation-delay:.15s}
+.motion .hero.play .hero-content>:nth-child(3){animation-delay:.25s}
+.motion .hero.play .hero-content>:nth-child(4){animation-delay:.35s}
+.motion .hero.play .hero-side>:nth-child(1){animation-delay:.2s}
+.motion .hero.play .hero-side>:nth-child(2){animation-delay:.4s}
+
+.motion .reveal{opacity:0;transform:translateY(18px)}
+.motion .reveal.in{opacity:1;transform:none;transition:opacity .31s ease var(--d,0s),transform .31s ease var(--d,0s)}
+.motion .reveal.in.fast{transition:opacity .264s ease,transform .264s ease}
+.motion .reveal.done{transition:transform .2s ease,border-color .2s ease}
+
+.nav-links a.active{color:var(--navy);background:var(--chip)}
+.skill-card,.tech-item,.stat{transition:transform .2s ease,border-color .2s ease}
+.skill-card:hover,.tech-item:hover,.stat:hover{transform:translateY(-3px);border-color:#cfc9ba}
+.project:hover,.card:hover{border-color:#cfc9ba}
+.project,.card{transition:border-color .2s ease}
+
+@media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .motion .reveal{opacity:1;transform:none}
+}
+
 /* ---------- Responsive ---------- */
 @media(max-width:968px){
     .hero-grid,.summary{grid-template-columns:1fr}
@@ -801,6 +827,79 @@ document.querySelectorAll('.video-toggle').forEach(function(d) {
         });
     });
 });
+/* ---- motion: blocks animate every time they enter the viewport (faster when scrolling up) ---- */
+(function() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    var root = document.documentElement;
+    root.classList.add('motion');
+
+    /* scroll reveal: play on enter, reset once fully off screen */
+    var targets = document.querySelectorAll('.section-head, .card, .project, .skill-card');
+    var seen = new Map();
+    targets.forEach(function(el) {
+        var p = el.parentElement;
+        var n = seen.get(p) || 0;
+        seen.set(p, n + 1);
+        el.style.setProperty('--d', Math.min(n, 4) * 0.042 + 's');
+        el.classList.add('reveal');
+    });
+    var timers = new Map();
+    var lastY = window.scrollY, goingUp = false;
+    window.addEventListener('scroll', function() {
+        var y = window.scrollY;
+        if (y !== lastY) { goingUp = y < lastY; lastY = y; }
+    }, { passive: true });
+    var enter = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            var el = e.target;
+            if (!e.isIntersecting || el.classList.contains('in')) return;
+            if (goingUp) el.classList.add('fast');
+            el.classList.add('in');
+            timers.set(el, setTimeout(function() { el.classList.add('done'); }, goingUp ? 450 : 650));
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    var leave = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) return;
+            var el = e.target;
+            clearTimeout(timers.get(el));
+            el.classList.remove('in', 'done', 'fast');
+        });
+    }, { threshold: 0 });
+    targets.forEach(function(el) { enter.observe(el); leave.observe(el); });
+
+    /* hero: fade-in sequence and count-up, once on load */
+    document.querySelector('.hero').classList.add('play');
+    document.querySelectorAll('.stat b').forEach(function(b) {
+        var end = parseInt(b.textContent, 10);
+        if (!end) return;
+        var steps = 30, i = 0;
+        b.textContent = '0';
+        setTimeout(function() {
+            var iv = setInterval(function() {
+                i++;
+                var k = i / steps;
+                b.textContent = i >= steps ? end : Math.round(end * (1 - Math.pow(1 - k, 3)));
+                if (i >= steps) clearInterval(iv);
+            }, 30);
+        }, 450);
+    });
+
+    /* nav: highlight the section being read */
+    var links = document.querySelectorAll('.nav-links a');
+    var map = {};
+    links.forEach(function(a) { map[a.getAttribute('href').slice(1)] = a; });
+    var navIo = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function(a) { a.classList.remove('active'); });
+            var a = map[e.target.id];
+            if (a) a.classList.add('active');
+        });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('section[id]').forEach(function(sec) { navIo.observe(sec); });
+})();
 </script>
 
 </body>
