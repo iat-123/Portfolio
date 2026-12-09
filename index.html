@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio | Tran Van Tai | Gameplay Programmer</title>
+<title>Portfolio | Tran Van Tai | AI Agent Developer</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,12 +11,18 @@
 <style>
 
 :root{
-    --bg:#0b1120;
-    --panel:#111827;
-    --panel2:#1e293b;
-    --accent:#38bdf8;
-    --text:#e5e7eb;
-    --muted:#94a3b8;
+    --bg:#f6f4ef;
+    --surface:#ffffff;
+    --surface2:#f0ede6;
+    --ink:#14213d;
+    --navy:#1e3a5f;
+    --muted:#5b6475;
+    --line:#e3dfd6;
+    --accent:#1e3a5f;
+    --accent2:#c2410c;
+    --chip:#e8edf5;
+    --shadow:0 1px 2px rgba(20,33,61,.05), 0 8px 24px rgba(20,33,61,.06);
+    --serif:Cambria, Georgia, "Times New Roman", serif;
 }
 
 *{
@@ -27,115 +33,164 @@
 
 html{
     scroll-behavior:smooth;
+    scroll-padding-top:80px;
 }
 
 body{
     background:var(--bg);
-    color:var(--text);
-    font-family:Segoe UI, sans-serif;
+    color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, sans-serif;
     line-height:1.7;
+    -webkit-font-smoothing:antialiased;
 }
 
 .container{
-    width:min(1200px,90%);
+    width:min(1100px,90%);
     margin:auto;
 }
 
+a{
+    color:var(--navy);
+}
+
+/* ---------- Navigation ---------- */
 nav{
     position:sticky;
     top:0;
     z-index:100;
     backdrop-filter:blur(12px);
-    background:rgba(11,17,32,.8);
-    border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(246,244,239,.88);
+    border-bottom:1px solid var(--line);
 }
 
 .nav-inner{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:18px 0;
+    padding:14px 0;
 }
 
 .logo{
+    font-family:var(--serif);
     font-size:1.2rem;
     font-weight:bold;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    color:var(--navy);
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
-.nav-avatar {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--accent);
+.nav-avatar{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--navy);
 }
 
 .nav-links a{
-    color:var(--text);
+    color:var(--muted);
     text-decoration:none;
-    margin-left:25px;
+    margin-left:26px;
+    font-size:.95rem;
+    font-weight:600;
+    padding-bottom:4px;
+    border-bottom:2px solid transparent;
+    transition:color .15s, border-color .15s;
 }
 
+.nav-links a:hover{
+    color:var(--navy);
+    border-bottom-color:var(--accent2);
+}
+
+/* ---------- Hero ---------- */
 .hero{
-    min-height:90vh;
+    min-height:78vh;
     display:flex;
     align-items:center;
+    background:
+        radial-gradient(900px 400px at 85% 10%, rgba(30,58,95,.10), transparent 70%),
+        linear-gradient(180deg, #f6f4ef 0%, #efece4 100%);
+    border-bottom:1px solid var(--line);
 }
 
 .hero-content{
-    max-width:900px;
+    max-width:none;
 }
 
 .hero h1{
-    font-size:4.5rem;
-    line-height:1.1;
-    margin-bottom:15px;
+    font-family:var(--serif);
+    font-size:4.4rem;
+    line-height:1.08;
+    color:var(--navy);
+    margin-bottom:18px;
+    letter-spacing:-.01em;
 }
 
 .hero h2{
-    color:var(--accent);
-    margin-bottom:20px;
+    color:var(--accent2);
+    font-size:1.05rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:24px;
 }
 
 .hero p{
     color:var(--muted);
-    font-size:1.1rem;
-    max-width:700px;
+    font-size:1.15rem;
+    max-width:720px;
 }
 
 .btns{
-    margin-top:35px;
+    margin-top:38px;
 }
 
 .btn{
     display:inline-block;
-    padding:14px 24px;
-    border-radius:10px;
+    padding:13px 26px;
+    border-radius:8px;
     text-decoration:none;
-    font-weight:bold;
+    font-weight:700;
     margin-right:10px;
+    transition:transform .15s, box-shadow .15s, background .15s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--shadow);
 }
 
 .btn-primary{
-    background:var(--accent);
-    color:black;
+    background:var(--navy);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:#16304f;
 }
 
 .btn-outline{
-    border:1px solid var(--accent);
-    color:var(--accent);
+    border:1px solid var(--navy);
+    color:var(--navy);
 }
 
+/* ---------- Sections ---------- */
 section{
-    padding:90px 0;
+    padding:80px 0 20px;
 }
 
 .section-title{
-    font-size:2.5rem;
-    margin-bottom:40px;
+    font-family:var(--serif);
+    font-size:1.7rem;
+    color:var(--navy);
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    border-left:6px solid var(--navy);
+    padding-left:14px;
+    line-height:1.2;
+    margin-bottom:34px;
 }
 
 .grid{
@@ -145,157 +200,456 @@ section{
 }
 
 .card{
-    background:var(--panel);
-    padding:25px;
-    border-radius:16px;
-    border:1px solid rgba(255,255,255,.06);
+    background:var(--surface);
+    padding:28px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+}
+
+.card h3{
+    font-family:var(--serif);
+    color:var(--navy);
+    margin-bottom:8px;
+}
+
+.card p{
+    color:var(--muted);
 }
 
 .skill{
     display:inline-block;
-    padding:8px 14px;
-    background:var(--panel2);
+    padding:6px 14px;
+    background:var(--chip);
+    color:var(--navy);
+    font-size:.92rem;
+    font-weight:600;
     border-radius:30px;
-    margin:5px;
+    margin:4px 6px 4px 0;
 }
 
+/* ---------- Projects / Experience ---------- */
 .project{
-    background:var(--panel);
-    border-radius:16px;
-    padding:30px;
-    margin-bottom:35px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    padding:32px;
+    margin-bottom:30px;
 }
 
 .project h3{
-    font-size:1.7rem;
+    font-family:var(--serif);
+    font-size:1.55rem;
+    color:var(--navy);
+    line-height:1.3;
 }
 
 .project-role{
-    color:var(--accent);
-    margin:10px 0;
+    color:var(--accent2);
+    font-weight:600;
+    font-size:.95rem;
+    margin:8px 0 4px;
 }
 
 .tags{
-    margin:15px 0;
+    margin:14px 0;
 }
 
 .tags span{
     display:inline-block;
-    background:var(--panel2);
-    padding:6px 12px;
+    background:var(--chip);
+    color:var(--navy);
+    font-size:.85rem;
+    font-weight:600;
+    padding:4px 12px;
     border-radius:20px;
-    margin-right:5px;
-    margin-bottom:5px;
+    margin-right:6px;
+    margin-bottom:6px;
+}
+
+.project ul{
+    padding-left:20px;
+    margin-top:10px;
+}
+
+.project li{
+    margin-bottom:8px;
+    color:#2b3548;
+}
+
+.project ul.two-col{
+    columns:2;
+    column-gap:40px;
+}
+
+.project ul.two-col li{
+    break-inside:avoid;
+}
+
+.project li::marker{
+    color:var(--accent2);
 }
 
 .project iframe{
     width:100%;
     height:550px;
     border:none;
-    border-radius:12px;
-    margin-top:25px;
+    border-radius:10px;
+    margin-top:10px;
 }
 
-/* --- Code Showcase Layout Styles --- */
-.code-showcase-container {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 30px;
-    align-items: stretch;
-    margin-top: 25px;
+.exp-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:10px;
 }
 
-.code-text-content {
-    background: var(--panel2);
-    padding: 30px 25px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.06);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 25px;
-    height: 100%;
+.exp-head h3{
+    font-size:1.35rem;
 }
 
-.code-images-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.code-showcase {
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.08);
-    overflow: hidden;
-    background: var(--panel2);
-}
-
-.code-showcase img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-}
-
-.highlight-title {
-    color: var(--accent);
-    font-weight: bold;
-    display: block;
-    margin-bottom: 10px;
-}
-
-.code-text-content ul {
-    list-style-type: none;
-    padding-left: 0;
-    margin-top: 15px;
-}
-
-.code-text-content li {
-    position: relative;
-    padding-left: 20px;
-    margin-bottom: 12px;
-    color: var(--muted);
-}
-
-.code-text-content li::before {
-    content: "•";
-    color: var(--accent);
-    position: absolute;
-    left: 0;
-    font-weight: bold;
-}
-
-.timeline{
-    border-left:2px solid var(--accent);
-    padding-left:25px;
-}
-
-.timeline-item{
-    margin-bottom:30px;
-}
-
-.timeline-item h3{
-    color:var(--accent);
-}
-
-footer{
-    padding:50px;
-    text-align:center;
+.exp-date{
     color:var(--muted);
+    font-style:italic;
+    white-space:nowrap;
 }
 
-footer a {
-    color: var(--accent);
-    text-decoration: none;
+/* ---------- Screenshots ---------- */
+.carousel{
+    position:relative;
+    margin-top:26px;
 }
 
-footer a:hover {
-    text-decoration: underline;
+.car-track{
+    display:flex;
+    align-items:flex-start;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface);
+    box-shadow:var(--shadow);
+}
+
+.car-track::-webkit-scrollbar{
+    display:none;
+}
+
+.car-track figure{
+    flex:0 0 100%;
+    scroll-snap-align:center;
+}
+
+.car-track img{
+    width:100%;
+    height:auto;
+    aspect-ratio:16 / 9;
+    object-fit:contain;
+    background:#fff;
+    display:block;
+    border-bottom:1px solid var(--line);
+}
+
+.car-track figcaption{
+    padding:12px 16px;
+    color:var(--muted);
+    font-size:.92rem;
+}
+
+.car-btn{
+    position:absolute;
+    top:calc(50% - 40px);
+    z-index:2;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.95);
+    color:var(--navy);
+    font-size:2rem;
+    line-height:1;
+    padding-bottom:4px;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    transition:background .15s, color .15s, transform .15s;
+}
+
+.car-btn:hover{
+    background:var(--navy);
+    color:#fff;
+    transform:scale(1.06);
+}
+
+.car-btn.prev{
+    left:12px;
+}
+
+.car-btn.next{
+    right:12px;
+}
+
+.car-dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:14px;
+}
+
+.car-dots button{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    border:none;
+    background:var(--line);
+    cursor:pointer;
+    padding:0;
+}
+
+.car-dots button.active{
+    background:var(--accent2);
+}
+
+/* ---------- Video dropdown ---------- */
+.video-toggle{
+    margin-top:22px;
+    background:var(--surface2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:0 18px;
+}
+
+.video-toggle summary{
+    cursor:pointer;
+    padding:14px 0;
+    color:var(--navy);
+    font-weight:700;
+}
+
+.video-toggle summary:hover{
+    color:var(--accent2);
+}
+
+.video-toggle iframe{
+    margin-bottom:18px;
+}
+
+.video-toggle + .video-toggle{
+    margin-top:12px;
+}
+
+.game-item{
+    padding:24px 0;
+    border-top:1px solid var(--line);
+}
+
+.game-item:first-child{
+    padding-top:0;
+    border-top:none;
+}
+
+.game-item:last-child{
+    padding-bottom:0;
+}
+
+.game-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:6px 16px;
+    margin-bottom:6px;
+}
+
+.game-head h3{
+    font-size:1.3rem;
+}
+
+.game-item > p{
+    color:#2b3548;
+}
+
+.game-item .tags{
+    margin:12px 0 0;
+}
+
+.game-item .video-toggle{
+    margin-top:14px;
+}
+
+.game-item .video-toggle + .video-toggle{
+    margin-top:12px;
+}
+
+.tags.systems{
+    margin:6px 0 16px;
+}
+
+.video-toggle .code-showcase-container{
+    margin:0 0 18px;
+}
+
+.tech-list{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    padding-bottom:18px;
+}
+
+.tech-item{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+}
+
+.tech-item h4{
+    font-family:var(--serif);
+    color:var(--navy);
+    font-size:1.05rem;
+    margin-bottom:6px;
+}
+
+.tech-item p{
+    color:var(--muted);
+    font-size:.93rem;
+    line-height:1.55;
 }
 
 @media(max-width:968px){
-    .code-showcase-container {
-        grid-template-columns: 1fr;
+    .tech-list{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ---------- Skills ---------- */
+.skill-row{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.skill-row:last-child{
+    border-bottom:none;
+}
+
+.skill-row h3{
+    color:var(--navy);
+    font-family:"Segoe UI", system-ui, sans-serif;
+    font-size:1rem;
+    margin-bottom:4px;
+}
+
+.skill-row p{
+    color:var(--muted);
+}
+
+/* ---------- Code Showcase ---------- */
+.code-showcase-container{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:30px;
+    align-items:stretch;
+    margin-top:25px;
+}
+
+.code-text-content{
+    background:var(--surface2);
+    padding:28px 24px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:24px;
+    height:100%;
+}
+
+.code-images-wrapper{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.code-showcase{
+    border-radius:10px;
+    border:1px solid var(--line);
+    overflow:hidden;
+    background:var(--surface2);
+}
+
+.code-showcase img{
+    width:100%;
+    height:auto;
+    display:block;
+    object-fit:cover;
+}
+
+.highlight-title{
+    color:var(--navy);
+    font-weight:700;
+    display:block;
+    margin-bottom:10px;
+}
+
+.code-text-content ul{
+    list-style-type:none;
+    padding-left:0;
+    margin-top:15px;
+}
+
+.code-text-content li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:12px;
+    color:var(--muted);
+}
+
+.code-text-content li::before{
+    content:"•";
+    color:var(--accent2);
+    position:absolute;
+    left:0;
+    font-weight:bold;
+}
+
+/* ---------- Footer ---------- */
+footer{
+    margin-top:80px;
+    padding:56px 20px;
+    text-align:center;
+    background:var(--navy);
+    color:#c9d3e3;
+}
+
+footer h2{
+    font-family:var(--serif);
+    color:#fff;
+    margin-bottom:14px;
+}
+
+footer a{
+    color:#fff;
+    text-decoration:none;
+    border-bottom:1px solid rgba(255,255,255,.4);
+}
+
+footer a:hover{
+    border-bottom-color:#fff;
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:968px){
+    .code-showcase-container{
+        grid-template-columns:1fr;
+    }
+
+    .car-btn{
+        width:38px;
+        height:38px;
     }
 }
 
@@ -311,7 +665,12 @@ footer a:hover {
     .nav-links{
         display:none;
     }
+
+    .project{
+        padding:22px;
+    }
 }
+
 
 </style>
 </head>
@@ -326,10 +685,11 @@ footer a:hover {
 </div>
 
 <div class="nav-links">
-<a href="#about">About Me</a>
+<a href="#about">Summary</a>
+<a href="#experience">Experience</a>
 <a href="#projects">Projects</a>
-<a href="#tech">Technical</a>
-<a href="#code">Code</a>
+<a href="#skills">Skills</a>
+<a href="#education">Education</a>
 <a href="#contact">Contact</a>
 </div>
 </div>
@@ -339,12 +699,12 @@ footer a:hover {
 
 <div class="container hero-content">
 
-<h1>Gameplay Programmer</h1>
+<h1>AI Agent Developer</h1>
 
-<h2>Unreal Engine 5 • C++ • Blueprint</h2>
+<h2>LangGraph • RAG • Guardrails • Human-in-the-loop</h2>
 
 <p>
-Gameplay Programmer specializing in modular gameplay architecture, combat systems, AI, and reusable Unreal Engine plugins.
+Software Engineering student at Hanoi University of Science and Technology, focused on building reliable AI agents with tool calling, guardrails, human-in-the-loop and quality evaluation. Strong C++ foundation from game development with Unreal Engine 5.
 </p>
 
 <div class="btns">
@@ -359,22 +719,53 @@ Gameplay Programmer specializing in modular gameplay architecture, combat system
 
 <div class="container">
 
-<h2 class="section-title">About Me</h2>
+<h2 class="section-title">Summary</h2>
 
 <div class="card">
 
 <p>
-I focus on developing decoupled and scalable core gameplay systems using Unreal Engine 5 and C++. My technical interests include modular architecture, data-driven design, event-driven systems, and performance optimization.
+I am a trainee in the Vingroup × VinUni "20,000 Practical AI Talents" program (Track 5: Data &amp; AI Governance), where I built a real-time fraud-detection agent for e-wallets and a Facebook post auto-publishing agent. Before that, I developed gameplay systems with Unreal Engine 5 and C++, which gave me a mindset for scalable system design (modular, event-driven) and performance optimization.
 </p>
 
 <br>
 
 <div>
-<span class="skill">Modular Architecture</span>
-<span class="skill">Data Driven</span>
-<span class="skill">Event Driven</span>
-<span class="skill">Optimization</span>
+<span class="skill">AI Agents &amp; LLMs</span>
+<span class="skill">RAG</span>
+<span class="skill">AI Evaluation</span>
+<span class="skill">AI Safety &amp; Governance</span>
+<span class="skill">Backend &amp; LLMOps</span>
+<span class="skill">C++ / Unreal Engine 5</span>
 </div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<div class="container">
+
+<h2 class="section-title">Experience</h2>
+
+<div class="project">
+
+<div class="exp-head">
+<h3>AI Trainee — Vingroup × VinUni "20,000 Practical AI Talents" Program</h3>
+<span class="exp-date">11/2026 – Present</span>
+</div>
+
+<div class="project-role">
+Track 5: Data &amp; AI Governance • Hanoi
+</div>
+
+<ul>
+<li>Selected for Vingroup's practical AI training program; completed daily individual labs, an AI hackathon and a team project through gates G1–G3 (scoping, MVP, production).</li>
+<li>Applied LangGraph, RAG, guardrails, evaluation and CI/CD to take the FIN-02 fraud-detection agent to production with my team and run a pilot with real users.</li>
+<li>Specialized in Track 5 Data &amp; AI Governance: governing data and AI risk under personal data protection law, NIST AI RMF and ISO/IEC 42001.</li>
+</ul>
 
 </div>
 
@@ -386,85 +777,88 @@ I focus on developing decoupled and scalable core gameplay systems using Unreal 
 
 <div class="container">
 
-<h2 class="section-title">Featured Projects</h2>
+<h2 class="section-title">Projects</h2>
 
 <div class="project">
 
-<h3>Sekiro-like RPG</h3>
+<h3>FIN-02 — Real-time Fraud-Detection AI Agent for E-wallets</h3>
 
 <div class="project-role">
-Sole Gameplay Programmer
+VinUni AI Program • Team of 4 • 11/2026 – 12/2026
 </div>
 
 <div class="tags">
-<span>UE5</span>
-<span>C++</span>
-<span>Blueprint</span>
+<span>Python</span>
+<span>FastAPI</span>
+<span>LangGraph</span>
+<span>LiteLLM</span>
+<span>XGBoost</span>
+<span>SHAP</span>
+<span>PostgreSQL</span>
+<span>Next.js</span>
+<span>Docker</span>
+<span>GitHub Actions</span>
 </div>
 
 <ul>
-<li>Custom Gameplay Ability System</li>
-<li>Custom Motion Warping System</li>
-<li>Combat System</li>
-<li>SaveLoad System</li>
-<li>Input Buffer System</li>
-<li>Input Priority</li>
-<li>Enemy AI</li>
-<li>AI Combo Pattern</li>
-<li>Locomotion System</li>
-<li>Performance Optimization</li>
+<li>Per-transaction fraud scoring with XGBoost, SHAP explanations and rule traces; a decision policy assigns one of five levels (pass / warn / verify / hold / block) with no LLM in the scoring path.</li>
+<li>LangGraph agent (plan → gather → write → validate) that turns risk scores, SHAP data and related account information into readable case dossiers for risk analysts.</li>
+<li>Hallucination control: read-only tools enforced by database roles, every claim cites an evidence ID, and code cross-checks amounts, IDs and timestamps; safe fallback on LLM failure.</li>
+<li>Human-in-the-loop: analysts make every lock/release decision with a written reason; threshold tuning, emergency stop to rules-only mode, append-only audit log and role-based access.</li>
+<li>Deployed to production on a VPS with CI/CD and real-time updates via SSE; 46 merged PRs, a 10-case evaluation suite and a pilot with real users.</li>
 </ul>
 
-<!-- <iframe src="https://www.youtube.com/embed/-D1jApyQffw" allowfullscreen></iframe> -->
-
-<iframe src="https://www.youtube.com/embed/HMYHwkQxatM" allowfullscreen></iframe>
+<div class="carousel" data-carousel>
+<button class="car-btn prev" type="button" aria-label="Previous image">&#8249;</button>
+<div class="car-track">
+<figure>
+<img src="images/fin02-monitoring.png" alt="FIN-02 (Hawkeye) monitoring screen" loading="lazy">
+<figcaption>Monitoring: decision levels, recent decisions, held amount and the next cases in the queue.</figcaption>
+</figure>
+<figure>
+<img src="images/fin02-queue.png" alt="FIN-02 (Hawkeye) case queue" loading="lazy">
+<figcaption>Hold queue sorted by score, with each case's dossier status, main reason and the agent's proposal.</figcaption>
+</figure>
+<figure>
+<img src="images/fin02-case.png" alt="FIN-02 (Hawkeye) case detail with agent reasoning and evidence" loading="lazy">
+<figcaption>Case detail: agent steps (plan, gather, write, validate), findings that each cite an evidence ID, and the analyst's decision bar with a required reason.</figcaption>
+</figure>
+<figure>
+<img src="images/fin02-architecture.png" alt="FIN-02 architecture overview" loading="lazy">
+<figcaption>Architecture: scoring runs with no LLM in the path; only held transactions go to the dossier agent, and a human analyst makes every decision.</figcaption>
+</figure>
+</div>
+<button class="car-btn next" type="button" aria-label="Next image">&#8250;</button>
+<div class="car-dots"></div>
+</div>
 
 </div>
 
 <div class="project">
 
-<h3>Dynamic Motion Warping</h3>
+<h3>Facebook Post Auto-Generation &amp; Publishing Agent</h3>
 
 <div class="project-role">
-Sole Gameplay Programmer
+VinUni AI Program • Team project (AI Hackathon) • 11/2026
 </div>
 
 <div class="tags">
-<span>UE5</span>
-<span>C++</span>
-<span>Blueprint</span>
+<span>Python</span>
+<span>FastAPI</span>
+<span>OpenAI API</span>
+<span>Facebook Graph API</span>
+<span>OAuth</span>
+<span>Next.js</span>
+<span>TypeScript</span>
+<span>pytest</span>
+<span>Vitest</span>
 </div>
 
 <ul>
-<li>Predicts target movement</li>
-<li>Blends additive animations</li>
-<li>Fine-tunes warp speed with Animation Curve</li>
-<li>Controls warp windows via Notify States</li>
-</ul>
-
-<iframe src="https://www.youtube.com/embed/dy1EZCrkiZ0" allowfullscreen></iframe>
-
-</div>
-
-<div class="project">
-
-<h3>Modular Inventory System</h3>
-
-<div class="project-role">
-Sole Gameplay Programmer
-</div>
-
-<div class="tags">
-<span>UE5</span>
-<span>C++</span>
-<span>Blueprint</span>
-</div>
-
-<ul>
-<li>Item Definition</li>
-<li>Item Instance</li>
-<li>Item Fragment</li>
-<li>Modular Architecture</li>
+<li>Drafts posts and publishes them to Facebook Pages on a schedule, using product data imported from Excel or CSV files.</li>
+<li>Combines product information with each page's own style, topics and sample posts to match the shop's voice, generating batches for multiple pages and topics in one run.</li>
+<li>Code-driven workflow instead of a free-form agent: data checks before any model call, output constrained by a JSON schema and an allowed-facts list, at most one rewrite, and uncertain posts routed to human review.</li>
+<li>Auto-drafts replies to page comments; masks personal data (PII) before it reaches the model and routes invalid or uncertain comments to staff.</li>
 </ul>
 
 </div>
@@ -473,53 +867,78 @@ Sole Gameplay Programmer
 
 </section>
 
-<section id="tech">
+<section id="games">
 
 <div class="container">
 
-<h2 class="section-title">Technical Breakdown</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>Input Buffer</h3>
-<p>
-Caches player inputs during animation locks to prevent dropped combos and improve control responsiveness.
-</p>
-</div>
-
-<div class="card">
-<h3>Combat Architecture</h3>
-<p>
-Architected a modular combat system using a component-based approach, decoupling damage handling, hit detection, and combat states via event-driven messaging.
-</p>
-</div>
-
-<div class="card">
-<h3>Custom Ability System</h3>
-<p>
-Implements a lightweight, data-driven and event-driven ability system utilizing Gameplay Tags for efficient state management and combat logic in an action RPG context.
-</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="code">
-<div class="container">
-<h2 class="section-title">Code Showcase</h2>
+<h2 class="section-title">Other Projects — Games</h2>
 
 <div class="project">
-<h3>Blueprint-Friendly Event Binding</h3>
-<div class="project-role">Interface-Based Event Binding</div>
+
+<div class="game-item">
+
+<div class="game-head">
+<h3>Sekiro-like Action RPG</h3>
+<span class="exp-date">Graduation project • Solo • 01/2026 – 06/2026</span>
+</div>
+
+<p>Built a lightweight Gameplay Ability System, a modular combat system and block / deflect / perfect-dodge mechanics; replaced Tick polling with event-driven communication to cut CPU cost.</p>
+
+<div class="tags">
+<span>UE5</span>
+<span>C++</span>
+<span>Blueprint</span>
+</div>
+
+<details class="video-toggle">
+<summary>Watch gameplay video</summary>
+<!-- <iframe data-src="https://www.youtube.com/embed/-D1jApyQffw" allowfullscreen></iframe> -->
+<iframe data-src="https://www.youtube.com/embed/HMYHwkQxatM" title="Sekiro-like RPG gameplay" allowfullscreen></iframe>
+</details>
+
+<details class="video-toggle">
+<summary>Technical breakdown</summary>
+
+<div class="tags systems">
+<span>Custom Gameplay Ability System</span>
+<span>Custom Motion Warping</span>
+<span>Combat System</span>
+<span>SaveLoad System</span>
+<span>Input Buffer</span>
+<span>Input Priority</span>
+<span>Enemy AI</span>
+<span>AI Combo Pattern</span>
+<span>Locomotion</span>
+<span>Performance Optimization</span>
+</div>
+
+<div class="tech-list">
+
+<div class="tech-item">
+<h4>Input Buffer</h4>
+<p>Caches player inputs during animation locks to prevent dropped combos and improve control responsiveness.</p>
+</div>
+
+<div class="tech-item">
+<h4>Combat Architecture</h4>
+<p>Architected a modular combat system using a component-based approach, decoupling damage handling, hit detection, and combat states via event-driven messaging.</p>
+</div>
+
+<div class="tech-item">
+<h4>Custom Ability System</h4>
+<p>Implements a lightweight, data-driven and event-driven ability system utilizing Gameplay Tags for efficient state management and combat logic in an action RPG context.</p>
+</div>
+
+</div>
+</details>
+
+<details class="video-toggle">
+<summary>Code showcase: Blueprint-friendly event binding</summary>
 
 <div class="code-showcase-container">
-    <!-- Left Column: Description & Benefits -->
     <div class="code-text-content">
         <div>
+            <span class="highlight-title">Interface-Based Event Binding</span>
             <p>
                 Exposes combat events through an interface instead of directly exposing delegates. This allows Blueprint systems to subscribe to gameplay events while keeping combat components fully encapsulated and decoupled.
             </p>
@@ -536,7 +955,6 @@ Implements a lightweight, data-driven and event-driven ability system utilizing 
         </div>
     </div>
 
-    <!-- Right Column: Code Images -->
     <div class="code-images-wrapper">
         <div class="code-showcase">
             <img data-basename="codeexample_1" alt="Event Binding Code Example 1" loading="lazy">
@@ -550,38 +968,130 @@ Implements a lightweight, data-driven and event-driven ability system utilizing 
     </div>
 </div>
 
+</details>
+
+</div>
+
+<div class="game-item">
+
+<div class="game-head">
+<h3>Dynamic Motion Warping</h3>
+<span class="exp-date">Solo</span>
+</div>
+
+<p>Predicts target movement, blends additive animations, fine-tunes warp speed with Animation Curves and controls warp windows via Notify States.</p>
+
+<div class="tags">
+<span>UE5</span>
+<span>C++</span>
+<span>Blueprint</span>
+</div>
+
+<details class="video-toggle">
+<summary>Watch demo video</summary>
+<iframe data-src="https://www.youtube.com/embed/dy1EZCrkiZ0" title="Dynamic Motion Warping demo" allowfullscreen></iframe>
+</details>
+
+</div>
+
+<div class="game-item">
+
+<div class="game-head">
+<h3>Modular Inventory System</h3>
+<span class="exp-date">Solo • 09/2025 – 12/2025</span>
+</div>
+
+<p>Separated Item Definition from Item Instance and used the Fragment pattern to attach properties dynamically without changing the base class.</p>
+
+<div class="tags">
+<span>UE5</span>
+<span>C++</span>
+<span>Blueprint</span>
 </div>
 
 </div>
+
+</div>
+
+</div>
+
 </section>
 
-<section>
+<section id="skills">
 
 <div class="container">
 
-<h2 class="section-title">Timeline</h2>
+<h2 class="section-title">Skills</h2>
 
-<div class="timeline">
+<div class="card">
 
-<div class="timeline-item">
-<h3>2025 - 2026</h3>
-<p>Sekiro-like RPG Graduation Project</p>
+<div class="skill-row">
+<h3>AI Agents &amp; LLMs</h3>
+<p>LangGraph, ReAct, agentic workflows, function calling, MCP, state &amp; memory, multi-agent orchestration, prompt &amp; context engineering, structured output; OpenAI / Gemini / Anthropic APIs, LiteLLM</p>
 </div>
 
-<div class="timeline-item">
-<h3>2025</h3>
-<p>Custom Dynamic Motion Warping</p>
+<div class="skill-row">
+<h3>LLM Fundamentals</h3>
+<p>Transformer, attention, fine-tuning (LoRA / QLoRA), quantization, RLHF / DPO</p>
 </div>
 
-<div class="timeline-item">
-<h3>2025</h3>
-<p>Modular Inventory System</p>
+<div class="skill-row">
+<h3>RAG</h3>
+<p>chunking, embeddings, vector databases (pgvector), hybrid search (BM25), reranking, query rewriting, metadata filtering</p>
 </div>
 
-<div class="timeline-item">
-<h3>Hanoi University of Science and Technology</h3>
-<p>Software Engineering</p>
+<div class="skill-row">
+<h3>AI Evaluation</h3>
+<p>golden datasets, LLM-as-a-judge, faithfulness, context precision / recall, regression testing, red teaming, failure analysis</p>
 </div>
+
+<div class="skill-row">
+<h3>AI Safety &amp; Governance</h3>
+<p>guardrails (NeMo), PII detection &amp; masking, RBAC, audit trails, human-in-the-loop, model cards, fairness, explainable AI (SHAP), data catalog &amp; lineage, personal data protection law, NIST AI RMF, ISO/IEC 42001</p>
+</div>
+
+<div class="skill-row">
+<h3>Machine Learning</h3>
+<p>XGBoost, feature engineering, precision / recall / F1, data drift</p>
+</div>
+
+<div class="skill-row">
+<h3>Backend &amp; LLMOps</h3>
+<p>Python, FastAPI, PostgreSQL, Next.js / TypeScript, SSE, rate limiting, retry / timeout, Docker, GitHub Actions CI/CD, LLM tracing, cost monitoring, model fallback</p>
+</div>
+
+<div class="skill-row">
+<h3>Other</h3>
+<p>C++, Unreal Engine 5, Git, VS Code, Claude Code</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="education">
+
+<div class="container">
+
+<h2 class="section-title">Education &amp; Certificates</h2>
+
+<div class="card">
+
+<div class="exp-head">
+<h3>Hanoi University of Science and Technology (HUST)</h3>
+<span class="exp-date">2020 – 2026</span>
+</div>
+<p style="color:var(--muted)">Engineer's Degree in Software Engineering • CPA: 3.06/4</p>
+
+<br>
+
+<div class="exp-head">
+<h3>English: CEFR B2</h3>
+<span class="exp-date">2026</span>
+</div>
+<p style="color:var(--muted)">Aptis – British Council: reading technical documentation and professional work communication</p>
 
 </div>
 
@@ -596,12 +1106,56 @@ Implements a lightweight, data-driven and event-driven ability system utilizing 
 <p>Email: tail110402@gmail.com</p>
 <p>Zalo: <a href="https://zalo.me/0904706826" target="_blank">0904706826</a></p>
 <p>Facebook: <a href="https://www.facebook.com/tran.van.tai.106463" target="_blank">Trần Văn Tài</a></p>
-<p>Gameplay Programmer • Unreal Engine 5</p> 
+<p>GitHub: <a href="https://github.com/iat-123" target="_blank">github.com/iat-123</a></p>
+<p>AI Agent Developer • Unreal Engine 5 / C++</p>
 
 
 </footer>
 
 <script>
+document.querySelectorAll('[data-carousel]').forEach(function(c) {
+    const track = c.querySelector('.car-track');
+    const slides = Array.from(track.children);
+    const dots = c.querySelector('.car-dots');
+    let current = 0;
+
+    function goTo(i) {
+        current = (i + slides.length) % slides.length;
+        track.scrollTo({ left: current * track.clientWidth });
+    }
+
+    slides.forEach(function(_, i) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Image ' + (i + 1));
+        b.addEventListener('click', function() { goTo(i); });
+        dots.appendChild(b);
+    });
+
+    function sync() {
+        current = Math.round(track.scrollLeft / track.clientWidth);
+        Array.from(dots.children).forEach(function(b, i) {
+            b.classList.toggle('active', i === current);
+        });
+    }
+
+    track.addEventListener('scroll', sync);
+    c.querySelector('.prev').addEventListener('click', function() { goTo(current - 1); });
+    c.querySelector('.next').addEventListener('click', function() { goTo(current + 1); });
+    window.addEventListener('resize', function() { goTo(current); });
+    sync();
+});
+
+document.querySelectorAll('.video-toggle').forEach(function(d) {
+    d.addEventListener('toggle', function() {
+        if (!d.open) return;
+        d.querySelectorAll('iframe[data-src]').forEach(function(f) {
+            f.src = f.dataset.src;
+            f.removeAttribute('data-src');
+        });
+    });
+});
+
 document.addEventListener("DOMContentLoaded", function() {
     const extensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
     const images = document.querySelectorAll('.code-showcase img[data-basename]');
