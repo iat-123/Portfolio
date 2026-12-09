@@ -172,7 +172,7 @@ section{padding:72px 0 0}
 }
 
 /* ---------- Screenshots (browser-frame look) ---------- */
-.carousel{position:relative;margin-top:28px}
+.carousel{position:relative;margin:4px 0 18px}
 .car-frame{
     border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--shadow);
 }
@@ -442,6 +442,9 @@ VinUni AI Program • Team of 4 • 11/2026 – 12/2026
 <li>Deployed to production on a VPS with CI/CD and real-time updates via SSE; 94 merged PRs, a 10-case evaluation suite and a pilot with real users.</li>
 </ul>
 
+<details class="video-toggle">
+<summary>View screenshots &amp; architecture</summary>
+
 <div class="carousel" data-carousel>
 <button class="car-btn prev" type="button" aria-label="Previous image">&#8249;</button>
 <div class="car-frame">
@@ -468,6 +471,8 @@ VinUni AI Program • Team of 4 • 11/2026 – 12/2026
 <button class="car-btn next" type="button" aria-label="Next image">&#8250;</button>
 <div class="car-dots"></div>
 </div>
+
+</details>
 
 </div>
 
@@ -741,6 +746,7 @@ document.querySelectorAll('[data-carousel]').forEach(function(c) {
     let current = 0;
 
     function goTo(i) {
+        if (!track.clientWidth) return;
         current = (i + slides.length) % slides.length;
         track.scrollTo({ left: current * track.clientWidth });
     }
@@ -754,6 +760,7 @@ document.querySelectorAll('[data-carousel]').forEach(function(c) {
     });
 
     function sync() {
+        if (!track.clientWidth) return;
         current = Math.round(track.scrollLeft / track.clientWidth);
         Array.from(dots.children).forEach(function(b, i) {
             b.classList.toggle('active', i === current);
@@ -765,6 +772,9 @@ document.querySelectorAll('[data-carousel]').forEach(function(c) {
     c.querySelector('.next').addEventListener('click', function() { goTo(current + 1); });
     window.addEventListener('resize', function() { goTo(current); });
     sync();
+
+    const wrap = c.closest('details');
+    if (wrap) wrap.addEventListener('toggle', function() { if (wrap.open) sync(); });
 });
 
 document.querySelectorAll('.video-toggle').forEach(function(d) {
