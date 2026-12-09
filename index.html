@@ -801,33 +801,6 @@ document.querySelectorAll('.video-toggle').forEach(function(d) {
         });
     });
 });
-
-document.addEventListener("DOMContentLoaded", function() {
-    const extensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-    const images = document.querySelectorAll('.code-showcase img[data-basename]');
-
-    images.forEach(img => {
-        const baseName = img.getAttribute('data-basename');
-        let extIndex = 0;
-
-        function tryNextExtension() {
-            if (extIndex >= extensions.length) return;
-            const ext = extensions[extIndex++];
-            const testUrl = `${baseName}.${ext}`;
-
-            const tester = new Image();
-            tester.onload = function() {
-                img.src = testUrl; 
-            };
-            tester.onerror = function() {
-                tryNextExtension(); 
-            };
-            tester.src = testUrl;
-        }
-
-        tryNextExtension();
-    });
-});
 </script>
 
 </body>
