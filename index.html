@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Tran Van Tai | Gameplay Programmer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+
+:root{
+    --bg:#0b1120;
+    --panel:#111827;
+    --panel2:#1e293b;
+    --accent:#38bdf8;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Segoe UI, sans-serif;
+    line-height:1.7;
+}
+
+.container{
+    width:min(1200px,90%);
+    margin:auto;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter:blur(12px);
+    background:rgba(11,17,32,.8);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.nav-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:1.2rem;
+    font-weight:bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+}
+
+.nav-links a{
+    color:var(--text);
+    text-decoration:none;
+    margin-left:25px;
+}
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:4.5rem;
+    line-height:1.1;
+    margin-bottom:15px;
+}
+
+.hero h2{
+    color:var(--accent);
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:1.1rem;
+    max-width:700px;
+}
+
+.btns{
+    margin-top:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 24px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-right:10px;
+}
+
+.btn-primary{
+    background:var(--accent);
+    color:black;
+}
+
+.btn-outline{
+    border:1px solid var(--accent);
+    color:var(--accent);
+}
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    font-size:2.5rem;
+    margin-bottom:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:var(--panel);
+    padding:25px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.skill{
+    display:inline-block;
+    padding:8px 14px;
+    background:var(--panel2);
+    border-radius:30px;
+    margin:5px;
+}
+
+.project{
+    background:var(--panel);
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:35px;
+}
+
+.project h3{
+    font-size:1.7rem;
+}
+
+.project-role{
+    color:var(--accent);
+    margin:10px 0;
+}
+
+.tags{
+    margin:15px 0;
+}
+
+.tags span{
+    display:inline-block;
+    background:var(--panel2);
+    padding:6px 12px;
+    border-radius:20px;
+    margin-right:5px;
+    margin-bottom:5px;
+}
+
+.project iframe{
+    width:100%;
+    height:550px;
+    border:none;
+    border-radius:12px;
+    margin-top:25px;
+}
+
+/* --- Code Showcase Layout Styles --- */
+.code-showcase-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    align-items: stretch;
+    margin-top: 25px;
+}
+
+.code-text-content {
+    background: var(--panel2);
+    padding: 30px 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 25px;
+    height: 100%;
+}
+
+.code-images-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.code-showcase {
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.08);
+    overflow: hidden;
+    background: var(--panel2);
+}
+
+.code-showcase img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.highlight-title {
+    color: var(--accent);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.code-text-content ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 15px;
+}
+
+.code-text-content li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    color: var(--muted);
+}
+
+.code-text-content li::before {
+    content: "•";
+    color: var(--accent);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.timeline{
+    border-left:2px solid var(--accent);
+    padding-left:25px;
+}
+
+.timeline-item{
+    margin-bottom:30px;
+}
+
+.timeline-item h3{
+    color:var(--accent);
+}
+
+footer{
+    padding:50px;
+    text-align:center;
+    color:var(--muted);
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width:968px){
+    .code-showcase-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:2.8rem;
+    }
+
+    .project iframe{
+        height:250px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-inner">
+<div class="logo">
+    <img src="Avatar.jpeg" alt="Avatar" class="nav-avatar">
+    <span>Tran Van Tai</span>
+</div>
+
+<div class="nav-links">
+<a href="#about">About Me</a>
+<a href="#projects">Projects</a>
+<a href="#tech">Technical</a>
+<a href="#code">Code</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<h1>Gameplay Programmer</h1>
+
+<h2>Unreal Engine 5 • C++ • Blueprint</h2>
+
+<p>
+Gameplay Programmer specializing in modular gameplay architecture, combat systems, AI, and reusable Unreal Engine plugins.
+</p>
+
+<div class="btns">
+    <a class="btn btn-primary" href="TranVanTai_CV.pdf" download="TranVanTai_CV.pdf">Download CV</a>
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="container">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="card">
+
+<p>
+I focus on developing decoupled and scalable core gameplay systems using Unreal Engine 5 and C++. My technical interests include modular architecture, data-driven design, event-driven systems, and performance optimization.
+</p>
+
+<br>
+
+<div>
+<span class="skill">Modular Architecture</span>
+<span class="skill">Data Driven</span>
+<span class="skill">Event Driven</span>
+<span class="skill">Optimization</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<div class="container">
+
+<h2 class="section-title">Featured Projects</h2>
+
+<div class="project">
+
+<h3>Sekiro-like RPG</h3>
+
+<div class="project-role">
+Sole Gameplay Programmer
+</div>
+
+<div class="tags">
+<span>UE5</span>
+<span>C++</span>
+<span>Blueprint</span>
+</div>
+
+<ul>
+<li>Custom Gameplay Ability System</li>
+<li>Custom Motion Warping System</li>
+<li>Combat System</li>
+<li>SaveLoad System</li>
+<li>Input Buffer System</li>
+<li>Input Priority</li>
+<li>Enemy AI</li>
+<li>AI Combo Pattern</li>
+<li>Locomotion System</li>
+<li>Performance Optimization</li>
+</ul>
+
+<!-- <iframe src="https://www.youtube.com/embed/-D1jApyQffw" allowfullscreen></iframe> -->
+
+<iframe src="https://www.youtube.com/embed/HMYHwkQxatM" allowfullscreen></iframe>
+
+</div>
+
+<div class="project">
+
+<h3>Dynamic Motion Warping</h3>
+
+<div class="project-role">
+Sole Gameplay Programmer
+</div>
+
+<div class="tags">
+<span>UE5</span>
+<span>C++</span>
+<span>Blueprint</span>
+</div>
+
+<ul>
+<li>Predicts target movement</li>
+<li>Blends additive animations</li>
+<li>Fine-tunes warp speed with Animation Curve</li>
+<li>Controls warp windows via Notify States</li>
+</ul>
+
+<iframe src="https://www.youtube.com/embed/dy1EZCrkiZ0" allowfullscreen></iframe>
+
+</div>
+
+<div class="project">
+
+<h3>Modular Inventory System</h3>
+
+<div class="project-role">
+Sole Gameplay Programmer
+</div>
+
+<div class="tags">
+<span>UE5</span>
+<span>C++</span>
+<span>Blueprint</span>
+</div>
+
+<ul>
+<li>Item Definition</li>
+<li>Item Instance</li>
+<li>Item Fragment</li>
+<li>Modular Architecture</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="tech">
+
+<div class="container">
+
+<h2 class="section-title">Technical Breakdown</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Input Buffer</h3>
+<p>
+Caches player inputs during animation locks to prevent dropped combos and improve control responsiveness.
+</p>
+</div>
+
+<div class="card">
+<h3>Combat Architecture</h3>
+<p>
+Architected a modular combat system using a component-based approach, decoupling damage handling, hit detection, and combat states via event-driven messaging.
+</p>
+</div>
+
+<div class="card">
+<h3>Custom Ability System</h3>
+<p>
+Implements a lightweight, data-driven and event-driven ability system utilizing Gameplay Tags for efficient state management and combat logic in an action RPG context.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="code">
+<div class="container">
+<h2 class="section-title">Code Showcase</h2>
+
+<div class="project">
+<h3>Blueprint-Friendly Event Binding</h3>
+<div class="project-role">Interface-Based Event Binding</div>
+
+<div class="code-showcase-container">
+    <!-- Left Column: Description & Benefits -->
+    <div class="code-text-content">
+        <div>
+            <p>
+                Exposes combat events through an interface instead of directly exposing delegates. This allows Blueprint systems to subscribe to gameplay events while keeping combat components fully encapsulated and decoupled.
+            </p>
+        </div>
+        <div>
+            <span class="highlight-title">Key Benefits</span>
+            <ul>
+                <li>Blueprint-friendly API</li>
+                <li>No direct component dependency</li>
+                <li>Delegate implementation remains private</li>
+                <li>Easier to extend with new gameplay systems</li>
+                <li>Suitable for modular plugins</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right Column: Code Images -->
+    <div class="code-images-wrapper">
+        <div class="code-showcase">
+            <img data-basename="codeexample_1" alt="Event Binding Code Example 1" loading="lazy">
+        </div>
+        <div class="code-showcase">
+            <img data-basename="codeexample_2" alt="Event Binding Code Example 2" loading="lazy">
+        </div>
+        <div class="code-showcase">
+            <img data-basename="codeexample_3" alt="Event Binding Code Example 3" loading="lazy">
+        </div>
+    </div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">Timeline</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>2025 - 2026</h3>
+<p>Sekiro-like RPG Graduation Project</p>
+</div>
+
+<div class="timeline-item">
+<h3>2025</h3>
+<p>Custom Dynamic Motion Warping</p>
+</div>
+
+<div class="timeline-item">
+<h3>2025</h3>
+<p>Modular Inventory System</p>
+</div>
+
+<div class="timeline-item">
+<h3>Hanoi University of Science and Technology</h3>
+<p>Software Engineering</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer id="contact">
+
+<h2>Contact</h2>
+
+<p>Email: tail110402@gmail.com</p>
+<p>Zalo: <a href="https://zalo.me/0904706826" target="_blank">0904706826</a></p>
+<p>Facebook: <a href="https://www.facebook.com/tran.van.tai.106463" target="_blank">Trần Văn Tài</a></p>
+<p>Gameplay Programmer • Unreal Engine 5</p> 
+
+
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const extensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+    const images = document.querySelectorAll('.code-showcase img[data-basename]');
+
+    images.forEach(img => {
+        const baseName = img.getAttribute('data-basename');
+        let extIndex = 0;
+
+        function tryNextExtension() {
+            if (extIndex >= extensions.length) return;
+            const ext = extensions[extIndex++];
+            const testUrl = `${baseName}.${ext}`;
+
+            const tester = new Image();
+            tester.onload = function() {
+                img.src = testUrl; 
+            };
+            tester.onerror = function() {
+                tryNextExtension(); 
+            };
+            tester.src = testUrl;
+        }
+
+        tryNextExtension();
+    });
+});
+</script>
+
+</body>
+</html>
